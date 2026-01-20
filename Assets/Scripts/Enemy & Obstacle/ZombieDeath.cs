@@ -22,7 +22,7 @@ public class ZombieDeath : MonoBehaviour
     {
         if (isAlive)
         {
-            rb.velocity = new Vector3(0f, 0f, -speed);
+            rb.linearVelocity = new Vector3(0f, 0f, -speed);
         }
         if(transform.position.y < -10f)
         {
@@ -33,7 +33,7 @@ public class ZombieDeath : MonoBehaviour
     void Die()
     {
         isAlive = false;
-        rb.velocity = Vector3.zero;
+        rb.linearVelocity = Vector3.zero;
         GetComponent<Collider>().enabled = false;
         GetComponentInChildren<Animator>().Play("Idle");
 
